@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Pong Arena</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen w-full flex flex-col items-center premium-bg text-slate-100 pb-8">
+  <header class="w-full max-w-5xl px-4 pt-8 pb-3">
+    <div class="flex items-end justify-between gap-3">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-wide glow-title">Premium Pong Arena</h1>
+        <p class="text-sm md:text-base text-slate-300 mt-2">Fast rallies. Sharp controls. Championship vibes.</p>
+      </div>
+      <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full ring-1 ring-white/20 bg-white/5 text-xs">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
+        <span id="status-pill">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl px-4 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-5">
+    <section class="premium-panel p-4 md:p-5">
+      <div id="scoreboard" class="grid grid-cols-3 gap-3 mb-4 items-center">
+        <div class="score-card">
+          <span id="ai-label" class="score-label">Opponent</span>
+          <span id="ai-score" class="score-value">0</span>
+        </div>
+        <div class="text-center text-3xl md:text-4xl font-black text-indigo-200/80">:</div>
+        <div class="score-card">
+          <span id="player-label" class="score-label">You</span>
+          <span id="player-score" class="score-value">0</span>
+        </div>
+      </div>
+
+      <div id="game-container" class="flex flex-col items-center w-full">
+        <div class="relative w-full max-w-[420px] game-stage" style="aspect-ratio: 1 / 2;">
+          <canvas id="pong" class="rounded-2xl border border-white/20 shadow-2xl" width="380" height="760"></canvas>
+          <div id="overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div id="overlay-text" class="overlay-card">Tap Start to Play</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-3 flex-wrap">
+        <div id="message" class="min-h-[1.5rem] text-sm md:text-base font-semibold text-indigo-100/90"></div>
+        <div class="text-xs text-slate-300">Rally: <span id="rally-count" class="font-bold text-cyan-300">0</span></div>
+      </div>
+    </section>
+
+    <aside class="premium-panel p-4 md:p-5">
+      <h2 class="text-lg font-bold mb-3">Game Controls</h2>
+
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button id="start-btn" class="action-btn action-primary">Start</button>
+        <button id="pause-btn" class="action-btn">Pause</button>
+        <button id="restart-btn" class="action-btn">Restart</button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="setting-row">
+          <span>Mode</span>
+          <select id="mode-select" class="setting-input">
+            <option value="ai">AI Duel</option>
+            <option value="pvp">2 Players</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span>Difficulty</span>
+          <select id="difficulty-select" class="setting-input">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span>Play To</span>
+          <select id="target-score-select" class="setting-input">
+            <option value="5">5</option>
+            <option value="7" selected>7</option>
+            <option value="11">11</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span>Sound</span>
+          <button id="sound-toggle" class="setting-toggle" aria-pressed="true">On</button>
+        </label>
+      </div>
+
+      <div class="mt-5 p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-xs md:text-sm text-slate-200/90 space-y-1">
+        <p><strong>Player 1:</strong> Mouse / Touch / A-D keys</p>
+        <p><strong>Player 2:</strong> ← → keys (2 Players mode)</p>
+        <p>Hit angled shots to outplay your opponent.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="mt-6 text-xs text-slate-300/80">Built for smooth rallies ✨</footer>
+
+  <div class="hidden md:block fixed -z-10 inset-0 pointer-events-none aurora"></div>
+
+  <div class="sr-only" aria-live="polite" id="a11y-status"></div>
+  <script src="script.js"></script>
+  
+</body>
+</html>
